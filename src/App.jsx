@@ -69,23 +69,45 @@ function App() {
   }
 
   return (
-    <div>
-      <h1>To Do List</h1>
-      <div>
-        <input type="text" placeholder='New To Do ...' value={newTodo} onChange={(e) => setNewTodo(e.target.value)}/>
-        <button onClick={addTodo}>Add To Do</button>
-      </div>
-      <ul>
-        {todoList.map((todo) => (
-          <li key={todo.id}>
-            <p>{todo.name}</p>
-            <button onClick={() => CompleteTask(todo.id, todo.isCompleted)}> {todo.isCompleted ? "Undo" : "Complete Task"} </button>
-            <button onClick={() => DeleteTask(todo.id)}> Delete Task</button>
-          </li>
-        ))}
-      </ul>
+  <div className="container">
+    <h1>To Do List</h1>
+
+    <div className="input-area">
+      <input
+        type="text"
+        placeholder="New To Do..."
+        value={newTodo}
+        onChange={(e) => setNewTodo(e.target.value)}
+      />
+      <button className="add-btn" onClick={addTodo}>
+        Add
+      </button>
     </div>
-  )
+
+    <ul>
+      {todoList.map((todo) => (
+        <li key={todo.id}>
+          <p className={todo.isCompleted ? "completed" : ""}>{todo.name}</p>
+          <div className="action-btns">
+            <button
+              className="complete-btn"
+              onClick={() => CompleteTask(todo.id, todo.isCompleted)}
+            >
+              {todo.isCompleted ? "Undo" : "Complete"}
+            </button>
+            <button
+              className="delete-btn"
+              onClick={() => DeleteTask(todo.id)}
+            >
+              Delete
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 }
 
 export default App
